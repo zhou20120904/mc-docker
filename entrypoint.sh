@@ -2,16 +2,6 @@
 
 # 1. 创建 data 目录并从 Bucket 增量同步整个数据文件夹到本地
 mkdir -p ./data
-echo "正在从 Bucket 恢复整服数据（地图、配置、插件等）..."
-python3 -c "
-import os
-from huggingface_hub import sync_bucket
-try:
-    sync_bucket('hf://buckets/zhoucantd/nahnahnah/data', './data')
-    print('整服数据恢复成功！')
-except Exception as e:
-    print('没有找到已有数据，将作为全新服务器初始化。')
-"
 
 # 2. 如果根目录下没有 server.jar，自动下载
 if [ ! -f "server.jar" ]; then
