@@ -25,7 +25,7 @@ RUN wget -q -O playit https://github.com/playit-cloud/playit-agent/releases/late
     && chmod +x playit
 
 # 复制代码进去
-COPY entrypoint.sh backup.py web_console.py ./
+COPY entrypoint.sh web_console.py ./
 RUN chmod +x entrypoint.sh
 
 # 暴露给 HF 的端口
